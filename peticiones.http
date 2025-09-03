@@ -1,0 +1,59 @@
+@urlbase = http://localhost:8000
+@usuarios = {{urlbase}}/users
+
+@materias = {{urlbase}}/materias
+
+@inscripciones = {{urlbase}}/inscripciones
+
+###
+POST {{usuarios}}
+Content-Type: application/json
+
+{
+    "dni": "43298624",
+    "nombre": "vicky",
+    "email": "OjedaVictoria3@mail.com",
+    "apellido": "oj",   
+    "password": "1818",
+    "is_profe": "si"
+}
+
+###
+GET {{usuarios}}
+
+###
+POST {{materias}}   
+Content-Type: application/json
+
+{
+    "nombre": "Matematica",
+    "profesor_id": "43298629",
+    "dia": "Lunes",
+    "horario": "10:00-12:00"
+}
+
+###
+GET {{materias}}
+
+###
+GET {{inscripciones}}
+
+###
+POST {{inscripciones}}
+Content-Type: application/json
+
+{
+    "alumno_id": "43298629",
+    "materia_id": 1
+}
+
+###
+# -- Crear tabla materias
+# CREATE TABLE materias (
+#     id SERIAL PRIMARY KEY,
+#     nombre VARCHAR(100) NOT NULL,
+#     profesor_id CHAR(8),
+#     dia VARCHAR(20) NOT NULL,
+#     horario VARCHAR(20) NOT NULL,
+#     FOREIGN KEY (profesor_id) REFERENCES usuarios(dni)
+# );

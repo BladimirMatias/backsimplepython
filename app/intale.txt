@@ -1,0 +1,15 @@
+
+las carpetas principales de venv
+python -m venv venv
+venv/Scripts/Activate
+
+para instalar librerias
+pip sqlalchemy psycopg2-binary python-dotenv
+pip install fastapi uvicorn[standard]
+
+te arma la lista de dependencias que necesitas
+pip freeze > requirements.txt
+
+
+para correrlo
+uvicorn app.main:app --reload
